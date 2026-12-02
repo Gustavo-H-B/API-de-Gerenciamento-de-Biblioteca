@@ -1,30 +1,30 @@
-.color1 { 
-    color:#30cb7e 
+body {
+    background-image: url(../assets/fundo\ de\ boas\ vindas.jpg);
+    background-size: auto;
+    min-height: 100vh;
 }
-.color2 { 
-    color:#24b96d 
+
+main {
+    height: 90vh;
 }
-.color3 { 
-    color:#18a65d 
+
+.titulo {
+    color: black;
+    display: grid;
+    justify-content: center;
 }
-.color4 { 
-    color:#0c944c 
+
+.biblioteca {
+    justify-self: center;
 }
-.color5 { 
-    color:#00813b 
-}
-.color6 { 
-    color:#59b348 
-}
-.color7 { 
-    color:#82c672 
-}
-.color8 { 
-    color:#acd99c 
-}
-.color9 { 
-    color:#d5ecc5 
-}
-.color10 { 
-    color:#ffffef 
+
+.login {
+    display: flex;
+    justify-content: center;
+    justify-self: center;
+    padding: 20px;
+    margin: 100px;
+    background-color: #0C944C ;
+    border-radius: 30%;
+
 }

@@ -9,6 +9,7 @@ footer {
     background-color: #ACD99C;
     border: 5px solid;
     border-color: black;
+    display: grid;
 }
 
 header {
@@ -16,6 +17,7 @@ header {
     border: 5px solid;
     border-color: black;
     display: flex;
+    height: 10vh;
 }
 
 .logotipo {
