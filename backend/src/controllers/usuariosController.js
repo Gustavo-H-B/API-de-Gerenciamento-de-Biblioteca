@@ -80,84 +80,6 @@ const buscarIdUsuario = async (req, res) => {
     };
 };
 
-const cadastrarUsuario = async (req, res) => {
-    try {
-        const {nome_completo, cpf, email, telefone, senha, data_nascimento} = req.body;
-        const { salt, hash } = await gerarHashSenha(senha);
-        const { iv, tag, valorCriptografado } = criptografar(cpf);
-
-        if (!nome_completo || nome_completo.trim() === 0){
-            return res.status(400).json({
-                mensagem: "O nome completo é obrigatório e não pode ficar vazio."
-            });
-        };
-
-        if (nome_completo.length > 150){
-            return res.status(400).json({
-                mensagem: "O nome completo não pode exceder 150 caracteres."
-            });
-        };
-
-        if (!cpf || cpf.trim() === 0){
-            return res.status(400).json({
-                mensagem: "O cpf é obrigatório e não pode ficar vazio."
-            });
-        };
-
-        if (!email || email.trim() === 0){
-            return res.status(400).json({
-                mensagem: "O email é obrigatório e não pode ficar vazio."
-            });
-        };
-
-        if (email.length > 150){
-            return res.status(400).json({
-                mensagem: "O email não pode exceder 150 caracteres."
-            });
-        };
-
-        if (!telefone) {
-            return res.status(400).json({
-                mensagem: "Um número de telefone é obrigatório"
-            });
-        };
-
-        if (!data_nascimento || data_nascimento.trim().length === 0) {
-            return res.status(400).json({
-                mensagem: "A data de nascimento é obrigatória."
-            });
-        };
-
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(data_nascimento)) {
-            return res.status(400).json({
-                mensagem: "Formato de data inválido. Use AAAA-MM-DD."
-            });
-        };
-        
-        await usuariosModel.cadastrarUsuario({
-            nome_completo,
-            cpf: valorCriptografado, 
-            cpf_iv: iv, 
-            cpf_tag: tag, 
-            email, 
-            telefone, 
-            senha_hash: hash, 
-            senha_salt: salt,
-            data_nascimento
-        });
-
-        return res.status(201).json({
-            mensagem: "Usuário criado com sucesso."
-        });
-
-    } catch (erro) {
-        console.error(erro);
-        res.status(500).json({
-            mensagem: "Erro interno no servidor."
-        });
-    };
-};
-
 const atualizarUsuario = async (req, res) => {
     try {
         const id = await req.params.id;
@@ -249,7 +171,6 @@ const deletarUsuario = async (req, res) => {
 module.exports = {
     listarUsuarios,
     buscarIdUsuario,
-    cadastrarUsuario,
     atualizarUsuario,
     deletarUsuario
 };

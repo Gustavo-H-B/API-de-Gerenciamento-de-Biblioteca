@@ -113,4 +113,7 @@ add cpf_tag BINARY(16) NOT NULL AFTER cpf_iv,
 add senha_hash BINARY(64) NOT NULL AFTER telefone,
 add senha_salt BINARY(16) NOT NULL AFTER senha_hash;
 
+alter table usuarios
+add tipo ENUM('usuario', 'admin') NOT NULL DEFAULT 'usuario';
+
 SELECT * FROM usuarios;

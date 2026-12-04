@@ -17,13 +17,22 @@ const buscarIdUsuario = async (id) => {
     return usuarios[0];
 };
 
+const buscarEmail = async (email) => {
+    const [usuario] = await db.query(
+        "SELECT * FROM usuarios WHERE email = ?;",
+        [email]
+    );
+
+    return usuario[0];
+};
+
 const cadastrarUsuario = async ({nome_completo, cpf, cpf_iv, cpf_tag, email, telefone, senha_hash, senha_salt, data_nascimento}) => {
     const [usuario] = await db.query (
     "INSERT INTO usuarios (nome_completo, cpf, cpf_iv, cpf_tag, email, telefone, senha_hash, senha_salt, data_nascimento) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);",
     [nome_completo, cpf, cpf_iv, cpf_tag, email, telefone, senha_hash, senha_salt, data_nascimento]
     );
 
-    return usuario;
+    return usuario.insertId;
 };
 
 const atualizarUsuario = async (id, dados) => {
@@ -71,6 +80,7 @@ const deletarUsuario = async (id) => {
 module.exports = {
     listarUsuarios,
     buscarIdUsuario,
+    buscarEmail,
     cadastrarUsuario,
     atualizarUsuario,
     deletarUsuario
