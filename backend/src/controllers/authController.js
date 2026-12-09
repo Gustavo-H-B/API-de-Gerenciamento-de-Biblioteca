@@ -110,7 +110,7 @@ async function login(req, res) {
             });
         };
 
-        const usuario = await usuarioModel.buscarEmail(email);
+        const usuario = await usuariosModel.buscarEmail(email);
         
         if(!usuario) {
             return res.status(401).json({
@@ -118,7 +118,7 @@ async function login(req, res) {
             });
         };
 
-        const senhaVerificada = await verificarHash(senha, { 
+        const senhaVerificada = await verificarHashSenha(senha, { 
             saltArmazenado: usuario.senha_salt, 
             hashSenhaArmazenado: usuario.senha_hash
         });
