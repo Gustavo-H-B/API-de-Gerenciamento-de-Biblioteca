@@ -1,0 +1,61 @@
+body {
+    background-image: url("../assets/recepção.jpg");
+}
+
+.emprestimos-main {
+    justify-content: flex-start;
+    padding-top: 28px;
+    padding-bottom: 32px;
+    gap: 28px;
+}
+
+.emprestimos-pill {
+    padding: 12px 46px;
+}
+
+.emprestimos-pill h1 {
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+}
+
+.emprestimos-panel {
+    width: min(980px, 94vw);
+    padding: 28px 26px;
+}
+
+.ler {
+    width: 100%;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #0b4d29;
+    background: linear-gradient(180deg, #159c54, #0c6e39);
+    color: #ffffff;
+    font-family: var(--sw-font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.ler:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.emprestimo-prazo {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #0e2415;
+    background: rgba(255, 255, 255, 0.45);
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.emprestimos-vazio {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 24px 12px;
+}

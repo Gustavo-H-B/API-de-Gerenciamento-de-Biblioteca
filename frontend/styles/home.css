@@ -1,29 +1,267 @@
 body {
-    background-image: url(../assets/fundo\ de\ boas\ vindas.jpg);
-    background-size: auto;
-    min-height: 100vh;
+    background-image: url("../assets/fundo de boas vindas.jpg");
 }
 
-main {
-    height: 90vh;
+.home-main {
+    justify-content: flex-start;
+    padding-top: 26px;
+    padding-bottom: 34px;
+    gap: 24px;
 }
 
-.titulo {
-    color: black;
-    display: grid;
-    justify-content: center;
+/* Pílula de título no topo */
+.home-hero-pill {
+    padding: 12px 42px;
+    max-width: 92vw;
 }
 
-.biblioteca {
-    justify-self: center;
+.home-hero-pill h1 {
+    font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+    letter-spacing: 0.04em;
 }
 
-.login {
+.home-hero-pill p {
+    margin: 4px 0 0;
+    font-size: clamp(0.85rem, 1.25vw, 1rem);
+    font-weight: 700;
+    color: #0d1d12;
+}
+
+/* Balão poético flutuante à direita (acima do sapo) */
+.home-quote-bubble {
+    position: absolute;
+    top: 96px;
+    right: max(4%, 28px);
+    max-width: 240px;
+    padding: 16px 20px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, rgba(60, 165, 108, 0.62), rgba(22, 108, 64, 0.56));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(214, 248, 219, 0.45);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.45;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.home-quote-bubble p {
+    margin: 0;
+}
+
+/* Palco 3D posicionado um pouco à esquerda para deixar o sapo livre à direita */
+.auth-stage {
+    width: min(560px, 94vw);
+    margin-right: clamp(0px, 18vw, 240px);
+    margin-top: 10px;
+    perspective: 1400px;
+}
+
+.auth-flip-card {
+    position: relative;
+    width: 100%;
+    min-height: 430px;
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.auth-flip-card.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.auth-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    padding: 28px 30px;
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.auth-face-front {
+    max-width: 400px;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+}
+
+.auth-face-back {
+    transform: rotateY(180deg);
+}
+
+.auth-title {
+    margin: 0;
+    font-family: var(--sw-font-title);
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.auth-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.sw-input-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Inputs em pílula verde claro (Imagem 1) */
+.sw-input-pill {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    background-color: #b7dfa7;
+    border: 1.5px solid rgba(17, 56, 28, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sw-input-pill:focus-within {
+    border-color: #0b6e39;
+    box-shadow: 0 0 0 3px rgba(172, 217, 156, 0.55);
+}
+
+.sw-input-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sw-input-pill input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: var(--sw-font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #102015;
+}
+
+.sw-input-pill input::placeholder {
+    color: rgba(16, 32, 21, 0.72);
+}
+
+.sw-eye-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 2px 4px;
+    opacity: 0.75;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.sw-eye-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.auth-forgot-btn {
+    align-self: flex-start;
+    margin-left: 6px;
+    border: none;
+    background: transparent;
+    color: #e9f9ec;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    opacity: 0.9;
+}
+
+.auth-forgot-btn:hover {
+    color: #ffffff;
+    opacity: 1;
+}
+
+/* Grid 2 colunas do cadastro */
+.cadastro-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.cadastro-confirm {
+    max-width: 280px;
+}
+
+.auth-submit-btn {
+    margin-top: 4px;
+    min-width: 150px;
+}
+
+.auth-switch {
+    display: flex;
+    align-items: center;
     justify-content: center;
-    justify-self: center;
-    padding: 20px;
-    margin: 100px;
-    background-color: #0C944C;
-    border-radius: 30%;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: #f0fff2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.auth-switch-btn {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(172, 217, 156, 0.25);
+    color: #ffffff;
+    font-family: var(--sw-font-body);
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.auth-switch-btn:hover {
+    background: rgba(172, 217, 156, 0.45);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1020px) {
+    .home-quote-bubble {
+        position: static;
+        max-width: 480px;
+    }
+
+    .auth-stage {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-flip-card {
+        min-height: 560px;
+    }
+
+    .cadastro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cadastro-confirm {
+        max-width: 100%;
+    }
 }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Swampos — Recepção</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+    <link rel="stylesheet" href="../layouts/layout.css">
+    <link rel="stylesheet" href="../styles/recepcao.css">
+    <script src="../layouts/layout.js" defer></script>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/recepcao.js" defer></script>
+</head>
+<body>
+    <header class="header"></header>
+
+    <main class="recepcao-main" id="recepcao-main">
+        <!-- Barra de busca central (Imagem 2) -->
+        <section class="recepcao-search-wrap" id="search-wrap">
+            <form class="sw-search-pill" id="form-busca">
+                <button class="sw-icon-btn" type="button" id="btn-toggle-filtro" title="Filtrar busca (Livros, Autores, Gêneros)">
+                    <img src="../assets/filtro.png" alt="Filtro">
+                </button>
+
+                <input id="input-busca" class="pesquisar" type="text" placeholder="Pesquise por um livro, autor ou gênero...">
+
+                <button class="sw-icon-btn" type="submit" title="Pesquisar">
+                    <img src="../assets/lupa.png" alt="Pesquisar">
+                </button>
+            </form>
+
+            <!-- Chips de filtro (abrem ao clicar no ícone de filtro) -->
+            <div class="filtro-chips" id="filtro-chips" hidden>
+                <button type="button" class="filtro-chip is-selected" data-filtro="todos">Todos</button>
+                <button type="button" class="filtro-chip" data-filtro="livros">Livros</button>
+                <button type="button" class="filtro-chip" data-filtro="autores">Autores</button>
+                <button type="button" class="filtro-chip" data-filtro="generos">Gêneros</button>
+            </div>
+
+            <div class="recepcao-actions">
+                <button type="button" class="btn-explorar" id="btn-explorar">Explorar Estantes</button>
+                <button type="button" class="btn-explorar btn-voltar-recepcao" id="btn-voltar-recepcao" hidden>Voltar à Recepção</button>
+            </div>
+        </section>
+
+        <!-- Área de resultados em formato de estante 3 colunas (Imagens 6 e 7) -->
+        <section class="estante-resultados" id="estante-resultados" hidden>
+            <div class="estante-grid" id="estante-grid"></div>
+        </section>
+    </main>
+
+    <footer class="footer"></footer>
+</body>
+</html>

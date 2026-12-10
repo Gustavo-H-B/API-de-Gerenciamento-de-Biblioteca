@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Swampos — Favoritos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+    <link rel="stylesheet" href="../layouts/layout.css">
+    <link rel="stylesheet" href="../styles/favoritos.css">
+    <script src="../layouts/layout.js" defer></script>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/favoritos.js" defer></script>
+</head>
+<body>
+    <header class="header"></header>
+
+    <main class="favoritos-main">
+        <!-- Barra de busca no topo (Imagem 4) -->
+        <form class="sw-search-pill" id="form-busca-fav">
+            <button class="sw-icon-btn" type="button" title="Filtrar favoritos">
+                <img src="../assets/filtro.png" alt="Filtro">
+            </button>
+
+            <input id="input-busca-fav" type="text" placeholder="Pesquise por um livro favorito:...">
+
+            <button class="sw-icon-btn" type="submit" title="Pesquisar">
+                <img src="../assets/lupa.png" alt="Pesquisar">
+            </button>
+        </form>
+
+        <!-- Painel Glassmorphism com a grade de favoritos -->
+        <section class="sw-glass-panel favoritos-panel">
+            <div class="sw-book-grid" id="favoritos-grid"></div>
+        </section>
+    </main>
+
+    <footer class="footer"></footer>
+</body>
+</html>

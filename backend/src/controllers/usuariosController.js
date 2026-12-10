@@ -103,7 +103,7 @@ const atualizarUsuario = async (req, res) => {
         };
 
         if(telefone !== undefined) {
-            dadosAtualizados.telefone = nomeCompleto;
+            dadosAtualizados.telefone = telefone;
         };
 
         if(data_nascimento !== undefined) {
@@ -118,9 +118,9 @@ const atualizarUsuario = async (req, res) => {
         };
 
         if(senha !== undefined) {
-            const {salt: senha_salt, hash: senha_hash} = gerarHashSenha(senha);
+            const {salt: senha_salt, hash: senha_hash} = await gerarHashSenha(senha);
             dadosAtualizados.senha_salt = senha_salt;
-            dadosAtualizados.senha_hash =senha_hash;
+            dadosAtualizados.senha_hash = senha_hash;
         };
 
         await usuariosModel.atualizarUsuario(id, dadosAtualizados);

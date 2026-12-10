@@ -104,7 +104,7 @@ const atualizarGenero = async (req, res) => {
             });
         };
 
-        const generoAtualizado = await generosModel.atualizarGenero(nome);
+        const generoAtualizado = await generosModel.atualizarGenero(id, nome);
 
         return res.status(200).json({
             mensagem: "Cadastro do gênero atualizado.",
@@ -129,7 +129,7 @@ const deletarGenero = async (req, res) => {
             });
         };
 
-        const genero = await generosModel.deletarGenero(id);
+        const genero = await generosModel.buscarIdGenero(id);
 
         if (!genero){
             return res.status(404).json({

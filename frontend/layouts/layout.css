@@ -1,27 +1,590 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+    --sw-mint: #38b895;
+    --sw-pastel: #acd99c;
+    --sw-pastel-soft: #bfe4b1;
+    --sw-dark-green: #0c7e42;
+    --sw-dark-green-hover: #096333;
+    --sw-border-black: #111111;
+    --sw-active-red: #e52521;
+    --sw-glass-bg: rgba(34, 138, 86, 0.56);
+    --sw-glass-bg-light: rgba(155, 212, 165, 0.45);
+    --sw-glass-border: rgba(214, 248, 219, 0.48);
+    --sw-text-dark: #0f1c14;
+    --sw-header-h: 64px;
+    --sw-footer-h: 52px;
+    --sw-font-title: 'Cinzel', Georgia, serif;
+    --sw-font-body: 'Lora', Georgia, serif;
+}
+
 * {
-    border: 0;
-    padding: 0;
     margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
-footer {
-    background-color: #ACD99C;
-    border: 5px solid;
-    border-color: black;
-    display: grid;
+html, body {
+    min-height: 100vh;
+    font-family: var(--sw-font-body);
+    color: var(--sw-text-dark);
 }
 
-header {
-    background-color: #ACD99C o;
-    border: 5px solid;
-    border-color: black;
+body {
     display: flex;
-    height: 10vh;
+    flex-direction: column;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
 }
 
-.logotipo {
-    background-color: #00813b;
-    border: 5px solid;
-    border-color: black;
+main {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 24px;
+    min-height: calc(100vh - var(--sw-header-h) - var(--sw-footer-h));
+}
+
+/* ==================== HEADER ==================== */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--sw-header-h);
+    background-color: var(--sw-mint);
+    border: 2px solid var(--sw-border-black);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.sw-header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 16px;
+}
+
+.sw-brand {
+    height: 100%;
+    min-width: 220px;
+    padding: 0 24px 0 16px;
+    background-color: var(--sw-pastel);
+    border-right: 2px solid var(--sw-border-black);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--sw-border-black);
+    transition: filter 0.2s ease;
+}
+
+.sw-brand:hover {
+    filter: brightness(1.04);
+    color: var(--sw-border-black);
+}
+
+.sw-brand-logo {
+    height: 46px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.sw-brand-name {
+    font-family: var(--sw-font-title);
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.sw-header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sw-nav-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: var(--sw-pastel-soft);
+    padding: 6px 18px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(17, 17, 17, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.sw-nav-btn {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.sw-nav-btn:hover {
+    transform: translateY(-2px) scale(1.08);
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.sw-nav-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Destaque vermelho para aba/ícone ativo (Imagens 2, 3, 4 e 5) */
+.sw-nav-btn.is-active {
+    background-color: var(--sw-active-red);
+    box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.7), 0 2px 8px rgba(229, 37, 33, 0.5);
+}
+
+.sw-nav-btn.is-active img {
+    filter: brightness(0.95) contrast(1.2);
+}
+
+.sw-notif-badge {
+    position: absolute;
+    top: -2px;
+    right: -3px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background-color: var(--sw-active-red);
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #111;
+}
+
+.sw-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: var(--sw-pastel-soft);
+    border: 2px solid var(--sw-border-black);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sw-avatar:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 3px rgba(172, 217, 156, 0.55);
+}
+
+.sw-avatar img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+/* ==================== DROPDOWN DE NOTIFICAÇÕES ==================== */
+.sw-notif-dropdown {
+    position: fixed;
+    top: calc(var(--sw-header-h) + 12px);
+    right: 28px;
+    width: min(390px, calc(100vw - 32px));
+    padding: 20px 22px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(164, 214, 168, 0.82), rgba(74, 148, 102, 0.78));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid var(--sw-glass-border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    z-index: 1100;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.sw-notif-dropdown.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.sw-notif-list {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0e1a12;
+}
+
+.sw-notif-list li {
+    line-height: 1.35;
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+    height: var(--sw-footer-h);
+    background-color: var(--sw-pastel);
+    border: 2px solid var(--sw-border-black);
+    z-index: 900;
+}
+
+.sw-footer-inner {
+    height: 100%;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.sw-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--sw-font-title);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--sw-border-black);
+}
+
+.sw-footer-paw {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+}
+
+.sw-footer-contact {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sw-contact-label {
+    font-family: var(--sw-font-title);
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--sw-border-black);
+}
+
+.sw-footer-contact a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s ease;
+}
+
+.sw-footer-contact a:hover {
+    transform: translateY(-2px) scale(1.12);
+}
+
+.sw-footer-contact img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+/* ==================== COMPONENTES REUTILIZÁVEIS (GLASSMORPHISM) ==================== */
+.sw-glass-panel {
+    background: linear-gradient(145deg, rgba(60, 165, 108, 0.56), rgba(22, 108, 64, 0.58));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid var(--sw-glass-border);
+    border-radius: 26px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.sw-pill-title {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 36px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(164, 224, 174, 0.72), rgba(78, 170, 122, 0.68));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(220, 252, 226, 0.6);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    color: #0b1910;
+}
+
+.sw-pill-title h1,
+.sw-pill-title h2 {
+    margin: 0;
+    font-family: var(--sw-font-title);
+    font-weight: 800;
+}
+
+.sw-search-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(520px, 92vw);
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(164, 224, 174, 0.76), rgba(92, 182, 130, 0.68));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(220, 252, 226, 0.65);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.sw-search-pill input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: var(--sw-font-body);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0d1a11;
+    text-align: center;
+}
+
+.sw-search-pill input::placeholder {
+    color: rgba(13, 26, 17, 0.75);
+}
+
+.sw-icon-btn {
+    border: none;
+    background: transparent;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.sw-icon-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.sw-icon-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.sw-btn-primary {
+    padding: 10px 30px;
+    border-radius: 14px;
+    border: 1.5px solid #093d21;
+    background: linear-gradient(180deg, #129850, #0b6e39);
+    color: #ffffff;
+    font-family: var(--sw-font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.sw-btn-primary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.sw-btn-primary:active {
+    transform: translateY(0);
+}
+
+.sw-btn-danger {
+    padding: 10px 28px;
+    border-radius: 14px;
+    border: 1.5px solid #590c0c;
+    background: linear-gradient(180deg, #d63031, #a61c1c);
+    color: #ffffff;
+    font-family: var(--sw-font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.sw-btn-danger:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+/* ==================== CARD DE LIVRO (IMAGENS 3 E 4) ==================== */
+.sw-book-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 22px;
+    width: 100%;
+}
+
+.sw-book-card {
+    position: relative;
+    padding: 14px;
+    border-radius: 20px;
+    background: rgba(182, 226, 185, 0.42);
+    border: 1.5px solid rgba(226, 252, 229, 0.5);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sw-book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+.sw-book-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 10px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    color: #f9f6ee;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 3px 0 6px rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.sw-book-cover-author {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.sw-book-cover-title {
+    font-family: var(--sw-font-title);
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.sw-book-cover-meta {
+    font-size: 0.72rem;
+    opacity: 0.85;
+    background: rgba(0, 0, 0, 0.28);
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.sw-star-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.18s ease;
+}
+
+.sw-star-btn:hover {
+    transform: scale(1.18) rotate(8deg);
+}
+
+.sw-star-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* ==================== TOAST DE MENSAGENS ==================== */
+.sw-toast {
+    position: fixed;
+    bottom: calc(var(--sw-footer-h) + 18px);
+    right: 22px;
+    z-index: 2000;
+    padding: 12px 20px;
+    border-radius: 14px;
+    background: rgba(15, 36, 22, 0.92);
+    color: #eefaf0;
+    border: 1.5px solid var(--sw-pastel);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.sw-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sw-toast.is-error {
+    border-color: #ff7675;
+    background: rgba(65, 14, 14, 0.94);
+}
+
+/* ==================== RESPONSIVO ==================== */
+@media (max-width: 960px) {
+    .sw-book-grid {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .sw-brand {
+        min-width: auto;
+        padding: 0 12px;
+    }
+
+    .sw-brand-name {
+        font-size: 1.05rem;
+    }
+
+    .sw-nav-pill {
+        gap: 6px;
+        padding: 4px 10px;
+    }
+
+    .sw-footer-inner {
+        padding: 0 12px;
+        font-size: 0.78rem;
+    }
+
+    .sw-footer-brand span {
+        font-size: 0.72rem;
+    }
 }

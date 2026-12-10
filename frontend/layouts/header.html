@@ -1,29 +1,46 @@
-<nav class="navbar bg-1 fg-2">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="../pages/home.html">
-        <img src="../assets/icone feito.png" alt="Logo" width="100" height="50" class="d-inline-block align-text-top">
-        <strong>Swampos</strong>
+<div class="sw-header-inner">
+    <a class="sw-brand" href="recepcao.html" title="Ir para a Recepção">
+        <img src="../assets/icone feito.png" alt="Logo Swampos" class="sw-brand-logo">
+        <span class="sw-brand-name">SWAMPOS</span>
+    </a>
+
+    <div class="sw-header-right">
+        <nav class="sw-nav-pill" aria-label="Navegação principal">
+            <a class="sw-nav-btn" href="emprestimos.html" data-page="emprestimos.html" title="Empréstimos (Continue Lendo)">
+                <img src="../assets/livros.png" alt="Empréstimos">
+            </a>
+
+            <button class="sw-nav-btn sw-notif-trigger" type="button" id="sw-notif-btn" title="Notificações" aria-expanded="false">
+                <img src="../assets/notificacao.png" alt="Notificações">
+                <span class="sw-notif-badge" id="sw-notif-count">5</span>
+            </button>
+
+            <a class="sw-nav-btn" href="favoritos.html" data-page="favoritos.html" title="Favoritos">
+                <img src="../assets/estrela apagada.png" alt="Favoritos">
+            </a>
+
+            <a class="sw-nav-btn" href="livro.html" data-page="livro.html" title="Gerenciar Livros">
+                <img src="../assets/menu.png" alt="Gerenciar Livros">
+            </a>
+
+            <a class="sw-nav-btn" href="home.html" id="sw-logout-btn" data-page="home.html" title="Entrar / Sair">
+                <img src="../assets/logout.png" alt="Sair">
+            </a>
+        </nav>
+
+        <a class="sw-avatar" href="home.html" id="sw-user-avatar" title="Perfil do Usuário">
+            <img src="../assets/principe-sapo.png" alt="Avatar">
         </a>
     </div>
-    <div class="nav-overflow" data-bs-toggle="nav-overflow">
-        <ul class="nav nav-tabs">
-            <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="emprestimos.html">📖</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">🔔</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="favoritos.html">⭐</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="livros.html">🔐</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="login.html">
-                    <img height="30px" width="30px" src="../assets/logout.png" alt="logout">
-                </a>
-            </li>
-        </ul>
-    </div>
-</nav>
+</div>
+
+<!-- Dropdown de Notificações (Imagem 2) -->
+<aside class="sw-notif-dropdown" id="sw-notif-dropdown" aria-hidden="true">
+    <ul class="sw-notif-list" id="sw-notif-list">
+        <li>Faltam 5 dias para devolver o livro...</li>
+        <li>O autor postou um novo livro...</li>
+        <li>Faltam 10 dias para devolver o livro...</li>
+        <li>Um novo livro foi adicionado aos Favoritos...</li>
+        <li>Pesquisa de satisfação, gostaríamos de ouvir você...</li>
+    </ul>
+</aside>

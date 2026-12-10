@@ -1,0 +1,199 @@
+body {
+    background-image: url("../assets/recepção.jpg");
+    transition: background-image 0.35s ease;
+}
+
+body.modo-estante {
+    background-image: url("../assets/fundo biblioteca.jpg");
+}
+
+.recepcao-main {
+    justify-content: center;
+    padding-top: 40px;
+    padding-bottom: 36px;
+    gap: 24px;
+}
+
+body.modo-estante .recepcao-main {
+    justify-content: flex-start;
+    padding-top: 22px;
+}
+
+.recepcao-search-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 90px;
+    transition: margin-top 0.3s ease;
+}
+
+body.modo-estante .recepcao-search-wrap {
+    margin-top: 0;
+}
+
+.filtro-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filtro-chip {
+    padding: 5px 16px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(220, 252, 226, 0.55);
+    background: rgba(34, 138, 86, 0.65);
+    backdrop-filter: blur(8px);
+    color: #f0fff2;
+    font-family: var(--sw-font-body);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.filtro-chip:hover {
+    transform: translateY(-1px);
+    background: rgba(56, 184, 149, 0.85);
+}
+
+.filtro-chip.is-selected {
+    background: #acd99c;
+    color: #0e1e13;
+    border-color: #0e1e13;
+}
+
+.recepcao-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-explorar {
+    padding: 7px 22px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(220, 252, 226, 0.55);
+    background: rgba(24, 108, 66, 0.72);
+    backdrop-filter: blur(8px);
+    color: #f4fff6;
+    font-family: var(--sw-font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.btn-explorar:hover {
+    transform: translateY(-2px);
+    background: rgba(34, 138, 86, 0.88);
+}
+
+/* ==================== ESTANTE DE RESULTADOS (IMAGENS 6 E 7) ==================== */
+.estante-resultados {
+    width: min(1140px, 95vw);
+    padding: 10px 6px 24px;
+}
+
+.estante-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+    gap: 34px 44px;
+    align-items: stretch;
+}
+
+.estante-pill {
+    position: relative;
+    min-height: 68px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(164, 224, 174, 0.78), rgba(74, 162, 114, 0.72));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(225, 253, 230, 0.65);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    color: #0b1810;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.estante-pill:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    border-color: #ffffff;
+}
+
+.estante-pill-title {
+    font-family: var(--sw-font-title);
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.estante-pill-sub {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #163020;
+    opacity: 0.9;
+}
+
+.estante-pill-tag {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #0c7e42;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.estante-pill .sw-star-btn {
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+}
+
+.estante-pill .sw-star-btn:hover {
+    transform: translateY(-50%) scale(1.15);
+}
+
+.estante-vazio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 28px;
+    border-radius: 22px;
+    background: rgba(20, 82, 48, 0.78);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: 1.5px solid var(--sw-glass-border);
+}
+
+@media (max-width: 900px) {
+    .estante-grid {
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+        gap: 22px;
+    }
+}
+
+@media (max-width: 580px) {
+    .estante-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recepcao-search-wrap {
+        margin-top: 24px;
+    }
+}

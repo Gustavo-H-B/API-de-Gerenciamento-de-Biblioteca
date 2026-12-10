@@ -70,7 +70,7 @@ const atualizarUsuario = async (id, dados) => {
 
 const deletarUsuario = async (id) => {
     const usuario = await db.query(
-        "DELETE FROM usuarios WHERE id=?;"
+        "DELETE FROM usuarios WHERE id=?;",
         [id]
     );
 

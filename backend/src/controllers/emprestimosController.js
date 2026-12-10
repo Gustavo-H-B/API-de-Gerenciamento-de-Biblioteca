@@ -180,9 +180,9 @@ const atualizarEmprestimo = async (req, res) => {
             });
         };
 
-        id_livro = await livrosModel.buscarIdLivro(id);
+        const livro = await livrosModel.buscarIdLivro(id_livro);
 
-        if (!id_livro){
+        if (!livro){
             return res.status(404).json({
                 mensagem:"O id do livro não encontrado."
             });
@@ -194,15 +194,15 @@ const atualizarEmprestimo = async (req, res) => {
             });
         };
 
-        id_usuario = await usuariosModel.buscarIdUsuario(id);
+        const usuario = await usuariosModel.buscarIdUsuario(id_usuario);
 
-        if (!id_usuario){
+        if (!usuario){
             return res.status(404).json({
                 mensagem:"O id do usuario não encontrado."
             });
         };
 
-        const emprestimoAtualizado = await emprestimosModel.atualizarEmprestimo(data_emprestimo, data_devolucao, id_livro, id_usuario);
+        const emprestimoAtualizado = await emprestimosModel.atualizarEmprestimo(id, data_emprestimo, data_devolucao, id_livro, id_usuario);
 
         return res.status(200).json({
             mensagem: "Cadastro do empréstimo atualizado.",

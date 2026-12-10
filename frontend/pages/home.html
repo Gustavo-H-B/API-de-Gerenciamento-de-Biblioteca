@@ -3,38 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biblioteca Swampos</title>
+    <title>Biblioteca Swampos — Login</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+    <link rel="stylesheet" href="../layouts/layout.css">
     <link rel="stylesheet" href="../styles/home.css">
     <script src="../layouts/layout.js" defer></script>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/home.js" defer></script>
 </head>
 <body>
     <header class="header"></header>
 
-    <main>
-        <section class="titulo">
-            <h1 class="biblioteca"><strong>Biblioteca Swampos</strong></h1>
-            <h2><strong>Um oceano de histórias para quem não quer ficar no mesmo lago</strong></h2>
+    <main class="home-main">
+        <!-- Pílula de título central -->
+        <section class="sw-pill-title home-hero-pill">
+            <h1>Biblioteca Swampos</h1>
+            <p>Um oceano de histórias para quem não quer ficar no mesmo lago</p>
         </section>
 
-        <section class="login">
-            <h2><strong>Login</strong></h2>
-            <br>
-            <form>
-                <div>
-                    <img height="30px" width="30px" src="../assets/principe-sapo.png" alt="">
-                    <label for="email">E-mail: </label>
-                    <input id="email" type="text" placeholder="Digite seu Email..." required>
+        <!-- Balão poético flutuante acima do sapo -->
+        <aside class="home-quote-bubble">
+            <p>
+                Mergulhe fundo na leitura,<br>
+                Sem medo de se molhar. Cada<br>
+                livro que aqui flutua, É um<br>
+                novo mundo a explorar.
+            </p>
+        </aside>
+
+        <!-- Card 2 em 1 com efeito Flip 3D (Login <-> Cadastro) -->
+        <section class="auth-stage" aria-label="Autenticação">
+            <div class="auth-flip-card" id="auth-flip-card">
+                <!-- FRENTE: LOGIN -->
+                <div class="auth-face auth-face-front sw-glass-panel">
+                    <h2 class="auth-title">Fazer Login</h2>
+
+                    <form id="form-login" class="auth-form">
+                        <div class="sw-input-pill">
+                            <img src="../assets/principe-sapo.png" alt="Email" class="sw-input-icon">
+                            <input id="login-email" type="email" placeholder="Email" required autocomplete="email">
+                        </div>
+
+                        <div class="sw-input-group">
+                            <div class="sw-input-pill">
+                                <img src="../assets/mosca.png" alt="Senha" class="sw-input-icon">
+                                <input id="login-senha" type="password" placeholder="Senha" required autocomplete="current-password">
+                                <button class="sw-eye-btn" type="button" data-toggle-pass="login-senha" title="Mostrar ou ocultar senha">👁</button>
+                            </div>
+                            <button class="auth-forgot-btn" type="button" id="btn-esqueci">Esqueci minha senha</button>
+                        </div>
+
+                        <button class="sw-btn-primary auth-submit-btn" type="submit">Logar</button>
+                    </form>
+
+                    <div class="auth-switch">
+                        <span>Ainda não tem uma conta?</span>
+                        <button type="button" class="auth-switch-btn" id="btn-ir-cadastro">Fazer Cadastro</button>
+                    </div>
                 </div>
-                <div>
-                    <img height="30px" width="30px" src="../assets/mosca.png" alt="">
-                    <label for="senha">Senha: </label>
-                    <input id="senha" type="text" placeholder="Digite sua senha..." required>
-                    <button class="esqueci" type="button">Esqueci minha senha</button>
+
+                <!-- VERSO: CADASTRO -->
+                <div class="auth-face auth-face-back sw-glass-panel">
+                    <h2 class="auth-title">Fazer Cadastro</h2>
+
+                    <form id="form-cadastro" class="auth-form cadastro-form">
+                        <div class="cadastro-grid">
+                            <div class="sw-input-pill">
+                                <img src="../assets/login.png" alt="Nome" class="sw-input-icon">
+                                <input id="cad-nome" type="text" placeholder="Nome Completo" required>
+                            </div>
+
+                            <div class="sw-input-pill">
+                                <img src="../assets/cartao-de-identidade.png" alt="CPF" class="sw-input-icon">
+                                <input id="cad-cpf" type="text" placeholder="CPF" required maxlength="14">
+                            </div>
+
+                            <div class="sw-input-pill">
+                                <img src="../assets/principe-sapo.png" alt="Email" class="sw-input-icon">
+                                <input id="cad-email" type="email" placeholder="Email" required>
+                            </div>
+
+                            <div class="sw-input-pill">
+                                <img src="../assets/calendario-desktop.png" alt="Data de Nascimento" class="sw-input-icon">
+                                <input id="cad-nascimento" type="date" title="Data de Nascimento" required>
+                            </div>
+
+                            <div class="sw-input-pill">
+                                <img src="../assets/mosca.png" alt="Senha" class="sw-input-icon">
+                                <input id="cad-senha" type="password" placeholder="Senha" required>
+                                <button class="sw-eye-btn" type="button" data-toggle-pass="cad-senha" title="Mostrar ou ocultar senha">👁</button>
+                            </div>
+
+                            <div class="sw-input-pill">
+                                <img src="../assets/telefone.png" alt="Telefone" class="sw-input-icon">
+                                <input id="cad-telefone" type="tel" placeholder="Telefone (somente números)" required>
+                            </div>
+                        </div>
+
+                        <div class="sw-input-pill cadastro-confirm">
+                            <img src="../assets/mosca.png" alt="Confirmar Senha" class="sw-input-icon">
+                            <input id="cad-confirmar-senha" type="password" placeholder="Confirmar Senha" required>
+                            <button class="sw-eye-btn" type="button" data-toggle-pass="cad-confirmar-senha" title="Mostrar ou ocultar senha">👁</button>
+                        </div>
+
+                        <button class="sw-btn-primary auth-submit-btn" type="submit">Cadastrar</button>
+                    </form>
+
+                    <div class="auth-switch">
+                        <span>Já possui cadastro?</span>
+                        <button type="button" class="auth-switch-btn" id="btn-ir-login">Voltar para Login</button>
+                    </div>
                 </div>
-                    <button class="logar" type="submit">Logar</button>
-            </form>
+            </div>
         </section>
     </main>
 

@@ -1,0 +1,25 @@
+body {
+    background-image: url("../assets/recepção.jpg");
+}
+
+.favoritos-main {
+    justify-content: flex-start;
+    padding-top: 24px;
+    padding-bottom: 32px;
+    gap: 24px;
+}
+
+.favoritos-panel {
+    width: min(980px, 94vw);
+    padding: 26px;
+}
+
+.favoritos-vazio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px 16px;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}

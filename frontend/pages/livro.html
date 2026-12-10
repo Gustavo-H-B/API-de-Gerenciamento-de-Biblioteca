@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Swampos — Gerenciar Livros</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+    <link rel="stylesheet" href="../layouts/layout.css">
+    <link rel="stylesheet" href="../styles/livro.css">
+    <script src="../layouts/layout.js" defer></script>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/livros.js" defer></script>
+</head>
+<body>
+    <header class="header"></header>
+
+    <main class="livro-main">
+        <!-- Menu flutuante de ações no canto superior direito (Imagem 5) -->
+        <aside class="livro-menu-flutuante" aria-label="Ações de gerenciamento">
+            <ul>
+                <li><button type="button" class="livro-tab-btn is-active" data-modo="publicar">Publicar livro</button></li>
+                <li><button type="button" class="livro-tab-btn" data-modo="atualizar">Atualizar livro</button></li>
+                <li><button type="button" class="livro-tab-btn" data-modo="remover">Remover livro</button></li>
+            </ul>
+        </aside>
+
+        <!-- Pílula de título superior -->
+        <section class="sw-pill-title livro-pill-title">
+            <h1 id="livro-modo-titulo">Publique um livro:</h1>
+        </section>
+
+        <!-- Painel Publicar / Atualizar (Imagem 5) -->
+        <section class="sw-glass-panel livro-panel" id="painel-form-livro">
+            <!-- Barra extra que aparece apenas no modo Atualizar -->
+            <div class="livro-id-bar" id="barra-id-atualizar" hidden>
+                <div class="livro-field-pill livro-id-input-wrap">
+                    <img src="../assets/codigo-de-barras.png" alt="ID">
+                    <input id="livro-id-atualizar" type="number" min="1" placeholder="ID do livro para atualizar">
+                </div>
+                <button type="button" class="sw-btn-primary" id="btn-buscar-livro">Buscar</button>
+            </div>
+
+            <form id="form-livro" class="livro-form-layout">
+                <!-- Coluna esquerda: Capa -->
+                <label class="livro-capa-box" for="livro-capa-input" id="capa-preview-box">
+                    <input id="livro-capa-input" type="file" accept="image/*" hidden>
+                    <div class="livro-capa-placeholder" id="capa-placeholder">
+                        <span>Capa</span>
+                        <img src="../assets/capa-de-livro.png" alt="Selecionar capa">
+                    </div>
+                    <img id="capa-preview-img" class="livro-capa-preview" alt="Prévia da capa" hidden>
+                </label>
+
+                <!-- Coluna direita: Campos 2x2 + Sinopse -->
+                <div class="livro-campos-col">
+                    <div class="livro-grid-2x2">
+                        <div class="livro-field-pill">
+                            <img src="../assets/titulo.png" alt="Título">
+                            <input id="livro-titulo" type="text" placeholder="Título" maxlength="200" required>
+                        </div>
+
+                        <div class="livro-field-pill">
+                            <img src="../assets/codigo-de-barras.png" alt="ISBN">
+                            <input id="livro-isbn" type="text" placeholder="ISBN" maxlength="20" required>
+                        </div>
+
+                        <div class="livro-field-pill">
+                            <img src="../assets/calendario-desktop.png" alt="Ano Publicado">
+                            <input id="livro-ano" type="number" min="-32768" max="32768" placeholder="Ano Publicado" required>
+                        </div>
+
+                        <div class="livro-field-pill">
+                            <img src="../assets/abra-o-livro.png" alt="Número de páginas">
+                            <input id="livro-paginas" type="number" min="1" placeholder="Número de páginas" required>
+                        </div>
+                    </div>
+
+                    <div class="livro-sinopse-box">
+                        <div class="livro-sinopse-header">
+                            <img src="../assets/descricao-do-produto.png" alt="Sinopse">
+                            <label for="livro-sinopse">Sinopse</label>
+                        </div>
+                        <textarea id="livro-sinopse" rows="5" placeholder="Escreva a sinopse do livro..."></textarea>
+                    </div>
+
+                    <div class="livro-form-footer">
+                        <button class="sw-btn-primary publicar" id="btn-submit-livro" type="submit">Publicar livro</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Painel Remover Livro (abre input para o ID) -->
+        <section class="sw-glass-panel livro-remover-panel" id="painel-remover-livro" hidden>
+            <form id="form-remover-livro" class="livro-remover-form">
+                <p class="livro-remover-desc">Informe o ID do livro que deseja remover do catálogo:</p>
+
+                <div class="livro-field-pill livro-remover-input">
+                    <img src="../assets/codigo-de-barras.png" alt="ID do livro">
+                    <input id="livro-id-remover" type="number" min="1" placeholder="Digite o ID do livro..." required>
+                </div>
+
+                <button class="sw-btn-danger" type="submit">Remover livro</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer"></footer>
+</body>
+</html>

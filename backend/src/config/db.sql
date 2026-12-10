@@ -116,4 +116,6 @@ add senha_salt BINARY(16) NOT NULL AFTER senha_hash;
 alter table usuarios
 add tipo ENUM('usuario', 'admin') NOT NULL DEFAULT 'usuario';
 
+update usuarios set tipo = "admin" where id = 1;
+
 SELECT * FROM usuarios;

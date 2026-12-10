@@ -1,0 +1,301 @@
+body {
+    background-image: url("../assets/recepção.jpg");
+}
+
+.livro-main {
+    justify-content: flex-start;
+    padding-top: 24px;
+    padding-bottom: 32px;
+    gap: 20px;
+}
+
+.livro-pill-title {
+    padding: 10px 44px;
+}
+
+.livro-pill-title h1 {
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+
+/* Menu flutuante à direita (Imagem 5) */
+.livro-menu-flutuante {
+    position: fixed;
+    top: calc(var(--sw-header-h) + 12px);
+    right: 26px;
+    z-index: 950;
+    padding: 14px 20px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(164, 214, 168, 0.78), rgba(74, 148, 102, 0.72));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid var(--sw-glass-border);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+
+.livro-menu-flutuante ul {
+    list-style: disc;
+    padding-left: 18px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.livro-menu-flutuante li {
+    color: #111;
+}
+
+.livro-tab-btn {
+    border: none;
+    background: transparent;
+    font-family: var(--sw-font-body);
+    font-size: 1rem;
+    font-weight: 800;
+    color: #101b14;
+    cursor: pointer;
+    padding: 2px 4px;
+    text-align: left;
+    transition: color 0.18s ease, transform 0.15s ease;
+}
+
+.livro-tab-btn:hover {
+    transform: translateX(2px);
+}
+
+.livro-tab-btn.is-active {
+    color: #dc1f1b;
+}
+
+/* Painel principal do formulário */
+.livro-panel {
+    width: min(940px, 94vw);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.livro-id-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.livro-id-input-wrap {
+    max-width: 340px;
+}
+
+.livro-form-layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* Área da Capa à esquerda */
+.livro-capa-box {
+    min-height: 360px;
+    border-radius: 22px;
+    background: rgba(182, 226, 185, 0.42);
+    border: 1.5px dashed rgba(230, 255, 233, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.livro-capa-box:hover {
+    background: rgba(182, 226, 185, 0.58);
+    border-color: #ffffff;
+}
+
+.livro-capa-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--sw-font-title);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0e1c13;
+}
+
+.livro-capa-placeholder img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.livro-capa-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Campos à direita */
+.livro-campos-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.livro-grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.livro-field-pill {
+    width: 100%;
+    height: 50px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: rgba(182, 226, 185, 0.56);
+    border: 1.5px solid rgba(226, 252, 229, 0.65);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.livro-field-pill:focus-within {
+    background: rgba(196, 236, 198, 0.78);
+    border-color: #ffffff;
+}
+
+.livro-field-pill img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.livro-field-pill input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: var(--sw-font-body);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #0e1c13;
+}
+
+.livro-field-pill input::placeholder {
+    color: rgba(14, 28, 19, 0.76);
+}
+
+/* Sinopse */
+.livro-sinopse-box {
+    flex: 1;
+    padding: 16px 18px;
+    border-radius: 22px;
+    background: rgba(182, 226, 185, 0.52);
+    border: 1.5px solid rgba(226, 252, 229, 0.62);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.livro-sinopse-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--sw-font-title);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0e1c13;
+}
+
+.livro-sinopse-header img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.livro-sinopse-box textarea {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: transparent;
+    outline: none;
+    resize: vertical;
+    font-family: var(--sw-font-body);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #0e1c13;
+}
+
+.livro-sinopse-box textarea::placeholder {
+    color: rgba(14, 28, 19, 0.72);
+}
+
+.livro-form-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Painel Remover Livro */
+.livro-remover-panel {
+    width: min(500px, 92vw);
+    padding: 32px 28px;
+}
+
+.livro-remover-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+}
+
+.livro-remover-desc {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.livro-remover-input {
+    max-width: 340px;
+}
+
+@media (max-width: 1060px) {
+    .livro-menu-flutuante {
+        position: static;
+        width: min(940px, 94vw);
+    }
+
+    .livro-menu-flutuante ul {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        list-style: none;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 780px) {
+    .livro-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .livro-capa-box {
+        min-height: 180px;
+    }
+
+    .livro-grid-2x2 {
+        grid-template-columns: 1fr;
+    }
+}
